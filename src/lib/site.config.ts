@@ -200,7 +200,7 @@ export const siteConfig: SiteConfig = {
   // Empty = the footer's Donate / Volunteer links email contactEmail instead.
   donationUrl: '',
   volunteerUrl: '',
-  description: 'Team Wrangell',
+  description: 'Team Wrangell: a girls basketball skills and leadership club.',
   shortDescription: 'Team Wrangell',
   url: 'https://teamwrangell.com',
   twitterHandle: '',
