@@ -204,14 +204,20 @@ export const siteConfig: SiteConfig = {
   shortDescription: 'Team Wrangell',
   url: 'https://teamwrangell.com',
   twitterHandle: '',
-  contactEmail: '',
+  contactEmail: 'teamwrangell@outlook.com',
   keywords: ['Team Wrangell'],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
   social: [],
   ein: '',
-  phone: { display: '', tel: '' },
-  addresses: [],
+  phone: { display: '907-305-0910', tel: '+19073050910' },
+  addresses: [
+    {
+      label: 'Mailing Address',
+      lines: ['PO Box 1941', 'Wrangell, AK 99929'],
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Wrangell%2C+AK+99929',
+    },
+  ],
   taxStatusLabel: '',
   guidestar: { sealUrl: '', profileUrl: '', directProfileUrl: '' },
   supportedBy: {
@@ -222,17 +228,7 @@ export const siteConfig: SiteConfig = {
   // parentOrg is intentionally unset: this template is for standalone
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
-  pending: [
-    'email',
-    'phone',
-    'address',
-    'ein',
-    'guidestar',
-    'social',
-    'team',
-    'donationUrl',
-    'volunteerUrl',
-  ],
+  pending: ['ein', 'guidestar', 'social', 'team', 'donationUrl', 'volunteerUrl'],
 }
 
 function configuredBasePath(): string {
