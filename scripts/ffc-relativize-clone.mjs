@@ -59,6 +59,8 @@ export function relativize(html, pre, isHtml = true) {
   let s = html.replace(ROOT_ABS, (_, lead) => lead + pre)
   if (isHtml) {
     s = s.replace(DEAD_LINK, '')
+    // Policy pages come out of Next as "X | Site"; the WordPress pages say "X – Site".
+    s = s.replace(/<title>([^<|]+?) \| ([^<]+)<\/title>/i, '<title>$1 &#8211; $2</title>')
     s = s.replace(
       IMPORTMAP,
       (_, open, body, close) =>
