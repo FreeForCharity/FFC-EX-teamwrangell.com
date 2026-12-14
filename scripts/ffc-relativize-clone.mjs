@@ -75,11 +75,20 @@ export function relativize(html, pre, isHtml = true) {
   return s
 }
 
+/** Drop the "you are here" marking the home page's menu carries. */
+export function unmarkCurrent(html) {
+  return html
+    .replace(/\s+aria-current=["']page["']/gi, '')
+    .replace(/(class=["'][^"']*?)\s*\bcurrent-menu-item\b/gi, '$1')
+}
+
 let changed = 0
 for (const file of walk(outDir)) {
   if (file === join(outDir, '404.html')) continue
   const src = readFileSync(file, 'utf8')
-  const out = relativize(src, prefixFor(file), /\.html$/i.test(file))
+  let out = relativize(src, prefixFor(file), /\.html$/i.test(file))
+  // Policy pages are built from the home page's shell, which marks Home as current.
+  if (out.includes('ffc-policy-content')) out = unmarkCurrent(out)
   if (out !== src) {
     writeFileSync(file, out)
     changed++
@@ -106,7 +115,7 @@ if (main && mainEnd > main.index) {
     .replace(/<title>[\s\S]*?<\/title>/i, '<title>Page Not Found &#8211; Team Wrangell</title>')
     .replace(/<link rel=["']canonical["'][^>]*>\s*/i, '')
     .replace(/<meta name=["']robots["'][^>]*>/i, '<meta name="robots" content="noindex" />')
-  writeFileSync(join(outDir, '404.html'), notFound)
+  writeFileSync(join(outDir, '404.html'), unmarkCurrent(notFound))
   // Next's own copies of its template 404 page.
   for (const d of ['404', '_not-found']) rmSync(join(outDir, d), { recursive: true, force: true })
   console.log('ffc-relativize-clone: rebuilt 404.html from the home page')
