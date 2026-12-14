@@ -30,7 +30,7 @@ if (!existsSync(join(outDir, 'index.html'))) {
   process.exit(0)
 }
 
-const roots = readdirSync(outDir).filter((n) => !n.startsWith('.'))
+const roots = readdirSync(outDir).filter((n) => !n.startsWith('.') || n === '.well-known')
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const rootAlt = roots.map(esc).join('|')
 // "/root..." right after an attribute quote, a srcset comma/space or url(
